@@ -320,16 +320,13 @@ h1 {
   position: relative;
   width: 100%;
   max-width: 700px;
-  aspect-ratio: 1;
 }
 
 #grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  height: 100%;
   position: relative;
   z-index: 2;
 }
@@ -338,16 +335,17 @@ h1 {
   background: #1e293b;
   border: 2px solid #334155;
   border-radius: 0.75rem;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 4px;
+  justify-items: center;
+  padding: 6px 4px;
   cursor: pointer;
   transition: all 0.15s;
   position: relative;
   user-select: none;
+  aspect-ratio: 3 / 2.5;
 }
 
 .card:hover {
@@ -364,7 +362,7 @@ h1 {
 }
 
 .card .symbol {
-  font-size: clamp(0.8rem, 2.5vw, 1.6rem);
+  font-size: clamp(1.1rem, 3.2vw, 1.8rem);
   line-height: 1;
 }
 
@@ -532,6 +530,19 @@ h1 {
   h1 { font-size: 2.5rem; }
   .game-header { font-size: 0.85rem; }
   .score { font-size: 1.2rem; }
-  #grid-container { max-width: 100vw; }
-  .card .symbol { font-size: 0.7rem; }
+
+  #game { padding: 0.5rem; }
+
+  #grid {
+    gap: 4px;
+  }
+
+  .card {
+    border-radius: 0.5rem;
+    padding: 4px 2px;
+  }
+
+  .card .symbol {
+    font-size: clamp(1rem, 4.5vw, 1.4rem);
+  }
 }

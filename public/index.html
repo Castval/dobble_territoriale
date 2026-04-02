@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim — Dobble Territoriale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOBBY -->
+  <div id="lobby" class="screen">
+    <h1>CLAIM</h1>
+    <p class="subtitle">Dobble Territoriale</p>
+
+    <div class="lobby-box">
+      <input type="text" id="playerName" placeholder="Il tuo nome" maxlength="15">
+
+      <div class="lobby-section">
+        <h3>Crea partita</h3>
+        <label class="toggle-label">
+          <input type="checkbox" id="allowSteal">
+          <span>Permetti furto carte</span>
+        </label>
+        <button id="btnCreate" class="btn btn-primary">Crea stanza</button>
+      </div>
+
+      <div class="divider">oppure</div>
+
+      <div class="lobby-section">
+        <h3>Stanze disponibili</h3>
+        <div id="roomList" class="room-list">
+          <p class="no-rooms">Nessuna stanza disponibile</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="waitingMessage" class="hidden">
+      <p>Stanza creata! Codice: <strong id="roomCodeDisplay"></strong></p>
+      <p class="waiting-text">In attesa dell'avversario...</p>
+    </div>
+
+    <div id="errorMessage" class="hidden error-text"></div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game" class="screen hidden">
+    <div class="game-header">
+      <div class="player-info player1-info">
+        <span class="player-dot player1-dot"></span>
+        <span id="player1Name">-</span>
+        <span id="player1Score" class="score">0</span>
+      </div>
+      <div class="game-title">CLAIM</div>
+      <div class="player-info player2-info">
+        <span id="player2Score" class="score">0</span>
+        <span id="player2Name">-</span>
+        <span class="player-dot player2-dot"></span>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div id="progressPlayer1" class="progress-fill player1-fill"></div>
+      <div id="progressPlayer2" class="progress-fill player2-fill"></div>
+    </div>
+
+    <div id="grid-container">
+      <div id="grid"></div>
+    </div>
+
+    <div id="symbolPicker" class="hidden">
+      <p>Quale simbolo hanno in comune?</p>
+      <div id="symbolOptions"></div>
+      <button id="cancelPick" class="btn btn-small">Annulla</button>
+    </div>
+
+    <div id="feedback" class="hidden"></div>
+
+    <!-- GAME OVER OVERLAY -->
+    <div id="gameOver" class="hidden">
+      <div class="game-over-box">
+        <h2 id="gameOverTitle"></h2>
+        <p id="gameOverScores"></p>
+        <button id="btnPlayAgain" class="btn btn-primary">Gioca ancora</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
